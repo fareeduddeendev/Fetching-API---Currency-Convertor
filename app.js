@@ -242,9 +242,10 @@ btn.addEventListener("click", (evt) => {
 
     let amount = document.getElementById("input");
 
-    let amountVal = amount.value.trim();
+    let amountVal = Number(amount.value.trim());
 
-    if (amountVal === "") {
+
+    if (amountVal <= 0) {
         showToastify("Error! Enter Amount")
     } else {
         conertCurr(amountVal);
@@ -266,13 +267,14 @@ const conertCurr = async (amountVal) => {
 
     const rate = data[fromCurr][toCurr];
 
-    if (!rate){
+    if (!rate) {
         showToastify("Conversion rates are not available.")
         return;
     }
 
-    const converted = (amountVal * rate);
+    const converted = Math.round((amountVal * rate));
 
     outPut.innerText = `${amountVal} ${fromCurr.toUpperCase()} = ${converted} ${toCurr.toUpperCase()}`
 
 }
+
